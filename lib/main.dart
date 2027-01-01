@@ -13,7 +13,6 @@ import 'package:device_info_plus/device_info_plus.dart';
 import 'package:crypto/crypto.dart';
 import 'package:image_picker/image_picker.dart'; 
 import 'package:http/http.dart' as http;
-import 'package:screen_protector/screen_protector.dart';
 
 // ZYNOX FINAL SYNC VERSION
 const String CURRENT_APP_VERSION = "1.0.3"; 
@@ -943,12 +942,9 @@ class _MainScreenState extends State<MainScreen> {
         // ADMIN FLAG SECURE CONTROLLER (REPLACED WITH NEW PACKAGE)
         try {
           if (res['block_screenshots'] != null) {
+             // Screenshot blocking is disabled: the screen_protector plugin
+             // does not build with the current Android Gradle Plugin.
              globalBlockScreenshots = res['block_screenshots'] == true;
-             if (globalBlockScreenshots) {
-               await ScreenProtector.preventScreenshotOn();
-             } else {
-               await ScreenProtector.preventScreenshotOff();
-             }
           }
         } catch(e) {}
       }
