@@ -217,7 +217,7 @@ Future<bool?> showCustomDeleteDialog(BuildContext context, String title, String 
   return showDialog<bool>(
     context: context,
     builder: (ctx) => Dialog(
-      backgroundColor: const appCardLight,
+      backgroundColor: appCardLight,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: Padding(
         padding: const EdgeInsets.all(24.0),
@@ -474,7 +474,7 @@ class AppUpdateScreen extends StatelessWidget {
                   width: double.infinity,
                   padding: const EdgeInsets.all(24),
                   decoration: BoxDecoration(
-                    color: const appCardLight,
+                    color: appCardLight,
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(color: animeMxPurple.withOpacity(0.5), width: 1.5)
                   ),
@@ -1315,7 +1315,7 @@ class _HomeScreenState extends State<HomeScreen> with AutomaticKeepAliveClientMi
            context: context,
            barrierDismissible: false,
            builder: (ctx) => Dialog(
-             backgroundColor: const appCardLight,
+             backgroundColor: appCardLight,
              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20), side: const BorderSide(color: Colors.white24)),
              child: Padding(
                padding: const EdgeInsets.all(24.0),
@@ -1362,7 +1362,7 @@ class _HomeScreenState extends State<HomeScreen> with AutomaticKeepAliveClientMi
     // 1. Turant Notification Panel (Bottom Sheet) Open karega bina kisi delay ke
     showModalBottomSheet(
       context: context,
-      backgroundColor: const appCardLight,
+      backgroundColor: appCardLight,
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(16))),
       builder: (ctx) {
         return Column(
@@ -2449,7 +2449,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     bool? confirm = await showDialog<bool>(
       context: context,
       builder: (ctx) => Dialog(
-        backgroundColor: const appCardLight,
+        backgroundColor: appCardLight,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: const BorderSide(color: Colors.white24)),
         child: Padding(
           padding: const EdgeInsets.all(24.0),
@@ -2746,7 +2746,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   child: Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      color: const appCardLight, 
+                      color: appCardLight, 
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(color: animeMxPurple.withOpacity(0.3)) 
                     ),
@@ -3056,7 +3056,7 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                               margin: const EdgeInsets.only(bottom: 12),
                               padding: const EdgeInsets.all(16),
                               decoration: BoxDecoration(
-                                color: const appCardLight,
+                                color: appCardLight,
                                 borderRadius: BorderRadius.circular(12),
                                 border: Border.all(color: isSelected ? btnColor : Color(0xFFE5E5EE), width: isSelected ? 2 : 1)
                               ),
@@ -4093,7 +4093,7 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> with TickerProviderSt
     
     showModalBottomSheet(
       context: context,
-      backgroundColor: const appCardLight,
+      backgroundColor: appCardLight,
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
       builder: (ctx) {
         bool isSubmitting = false;
@@ -4894,7 +4894,7 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> with TickerProviderSt
                                    width: 120,
                                    padding: const EdgeInsets.symmetric(vertical: 8),
                                    decoration: BoxDecoration(
-                                     color: const appCardLight.withOpacity(0.95), 
+                                     color: appCardLight.withOpacity(0.95), 
                                      borderRadius: BorderRadius.circular(12),
                                      border: Border.all(color: Color(0xFFE5E5EE))
                                    ), 
@@ -4983,7 +4983,7 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> with TickerProviderSt
                         Container(
                           height: 44,
                           decoration: BoxDecoration(
-                            color: const appCardLight,
+                            color: appCardLight,
                             borderRadius: BorderRadius.circular(22),
                           ),
                           child: Row(
@@ -5076,7 +5076,7 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> with TickerProviderSt
                               highlightColor: Colors.transparent,
                             ),
                             child: PopupMenuButton<int>(
-                              color: const appCardLight, 
+                              color: appCardLight, 
                               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                               position: PopupMenuPosition.under, 
                               constraints: const BoxConstraints(minWidth: 120, maxWidth: 120),
@@ -5146,7 +5146,7 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> with TickerProviderSt
                                 aspectRatio: 1,
                                 child: Container(
                                   decoration: BoxDecoration(
-                                    color: isActive ? animeMxPurple : const appCardLight,
+                                    color: isActive ? animeMxPurple : appCardLight,
                                     borderRadius: BorderRadius.circular(12),
                                     border: Border.all(color: isActive ? Colors.transparent : Color(0xFFE5E5EE))
                                   ),
