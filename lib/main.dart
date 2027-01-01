@@ -46,6 +46,8 @@ String globalPaymentQrUrl = "https://blogger.googleusercontent.com/img/b/R29vZ2x
 String globalPrivacyPolicy = "At Zynox TV, your privacy and security are our highest priorities...";
 String globalTermsConditions = "Terms and Conditions will be updated soon."; 
 bool globalBlockScreenshots = false;
+// Native channel: MainActivity applies FLAG_SECURE (blocks screenshots + screen recording)
+const MethodChannel _secureChannel = MethodChannel('zynox/secure');
 
 // UPDATE SYSTEM VARIABLES 
 String globalLatestAppVersion = "1.0.3";
@@ -942,9 +944,10 @@ class _MainScreenState extends State<MainScreen> {
         // ADMIN FLAG SECURE CONTROLLER (REPLACED WITH NEW PACKAGE)
         try {
           if (res['block_screenshots'] != null) {
-             // Screenshot blocking is disabled: the screen_protector plugin
-             // does not build with the current Android Gradle Plugin.
              globalBlockScreenshots = res['block_screenshots'] == true;
+             try {
+               await _secureChannel.invokeMethod('setSecure', globalBlockScreenshots);
+             } catch(_) {}
           }
         } catch(e) {}
       }
